@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Prioridades TIC en Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1120;
+    --card: #111827;
+    --accent: #00C9A7;
+    --accent2: #3B82F6;
+    --accent3: #F59E0B;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .flag-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    width: 120px;
+    height: 6px;
+    margin: 0 auto 32px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .flag-bar span { flex: 1; }
+  .flag-bar .y { background: #FCD116; }
+  .flag-bar .b { background: #003087; }
+  .flag-bar .r { background: #CE1126; }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  header h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  header p {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .source-tag {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,201,167,0.1);
+    border: 1px solid rgba(0,201,167,0.25);
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+  }
+
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    background: var(--icon-bg, rgba(0,201,167,0.12));
+  }
+
+  .card h2 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+
+  .card p {
+    font-size: 0.86rem;
+    color: #CBD5E1;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  .colombia-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.06);
+    color: var(--accent3);
+  }
+
+  /* Wide card for last two */
+  .card.wide {
+    grid-column: span 1;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--text); font-weight: 600; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.10s; }
+  .card:nth-child(3)  { animation-delay: 0.15s; }
+  .card:nth-child(4)  { animation-delay: 0.20s; }
+  .card:nth-child(5)  { animation-delay: 0.25s; }
+  .card:nth-child(6)  { animation-delay: 0.30s; }
+  .card:nth-child(7)  { animation-delay: 0.35s; }
+  .card:nth-child(8)  { animation-delay: 0.40s; }
+  .card:nth-child(9)  { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.50s; }
+
+  header { animation: fadeUp 0.6s ease both; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #2D3748; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="flag-bar">
+      <span class="y"></span>
+      <span class="y"></span>
+      <span class="b"></span>
+      <span class="r"></span>
+    </div>
+    <h1>10 Prioridades de<br><span>Política Pública TIC</span></h1>
+    <p>Definiciones, beneficios globales e implementación en Colombia según la Ley TIC (L1341/09) y el marco normativo nacional</p>
+    <span class="source-tag">CEPAL · Oviedo Arango & Guerra de la Espriella, 2011</span>
+  </header>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card" style="--card-accent:#00C9A7;--icon-bg:rgba(0,201,167,0.12)">
+      <span class="card-num">01</span>
+      <div class="card-icon">🏛️</div>
+      <h2>Prioridad 1</h2>
+      <h3>Gobierno en Línea — Gobierno como Usuario Modelo</h3>
+      <div class="section-label">Definición</div>
+      <p>Digitalización de servicios y procesos gubernamentales. El Estado actúa como principal promotor y usuario de las TIC para lograr una gestión pública eficiente, transparente y accesible al ciudadano.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Reduce costos operativos, mejora la transparencia y la rendición de cuentas, facilita el acceso sin desplazamientos y posiciona al gobierno como referente de adopción tecnológica.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>La Política de Gobierno Digital digitalizó miles de trámites. Colombia es referente regional. Art. 2° Ley 1341/09 establece al Estado como promotor del acceso TIC.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="card" style="--card-accent:#3B82F6;--icon-bg:rgba(59,130,246,0.12)">
+      <span class="card-num">02</span>
+      <div class="card-icon">📡</div>
+      <h2>Prioridad 2</h2>
+      <h3>Masificación de la Banda Ancha</h3>
+      <div class="section-label">Definición</div>
+      <p>Expansión de infraestructura de Internet de alta velocidad para garantizar conectividad de calidad en hogares, empresas e instituciones, incluyendo zonas rurales y de difícil acceso.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Impulsa el crecimiento del PIB, reduce la brecha digital, habilita servicios de salud y educación en línea, y atrae inversión extranjera. La OCDE estima que incrementos en penetración de banda ancha generan crecimiento económico significativo.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>Vive Digital y el Plan Nacional de Conectividad expandieron cobertura. El FonTIC (Art. 35 L1341) financia proyectos de masificación de acceso.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="card" style="--card-accent:#8B5CF6;--icon-bg:rgba(139,92,246,0.12)">
+      <span class="card-num">03</span>
+      <div class="card-icon">🔬</div>
+      <h2>Prioridad 3</h2>
+      <h3>Desarrollo de Programas de I+D+I en TIC</h3>
+      <div class="section-label">Definición</div>
+      <p>Impulso sistemático de la Investigación, Desarrollo e Innovación (I+D+I) en TIC mediante inversión pública y privada en centros de investigación, universidades y laboratorios tecnológicos.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Genera capacidades tecnológicas propias, reduce dependencia externa, crea nuevas industrias y empleos de alta calificación, y aumenta la competitividad nacional a largo plazo.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>MinCiencias y SENA financian I+D+I en alianza con universidades. Apps.co impulsa startups tecnológicas. El Título IV L1341 establece lineamientos de fomento a la innovación.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="card" style="--card-accent:#EC4899;--icon-bg:rgba(236,72,153,0.12)">
+      <span class="card-num">04</span>
+      <div class="card-icon">📚</div>
+      <h2>Prioridad 4</h2>
+      <h3>Promoción de la Educación en TIC</h3>
+      <div class="section-label">Definición</div>
+      <p>Incorporación de las TIC en todos los niveles educativos (básico, medio y superior), formación docente y actualización de currículos para incluir competencias digitales fundamentales.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Forma ciudadanos con habilidades digitales para el mercado laboral del siglo XXI, reduce brechas generacionales, mejora la calidad educativa y aumenta la empleabilidad de los egresados.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>Computadores para Educar dotó tecnología a miles de colegios públicos. El Ministerio TIC promueve la apropiación TIC en instituciones educativas (Art. 35 L1341).</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="card" style="--card-accent:#F59E0B;--icon-bg:rgba(245,158,11,0.12)">
+      <span class="card-num">05</span>
+      <div class="card-icon">🏭</div>
+      <h2>Prioridad 5</h2>
+      <h3>Difusión de las TIC a las Empresas</h3>
+      <div class="section-label">Definición</div>
+      <p>Fomento de la adopción de tecnologías digitales en el sector empresarial, especialmente en MiPymes, a través de incentivos, capacitación y acceso a herramientas de software y comercio electrónico.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Aumenta la productividad empresarial, facilita el acceso a mercados globales, reduce costos operativos e impulsa la formalización y modernización de las empresas colombianas.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>iNNpulsa Colombia y el MinTIC apoyan transformación digital de MiPymes. La habilitación general (Art. 10 L1341) facilita entrada de nuevos proveedores de servicios TIC.</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="card" style="--card-accent:#10B981;--icon-bg:rgba(16,185,129,0.12)">
+      <span class="card-num">06</span>
+      <div class="card-icon">🏠</div>
+      <h2>Prioridad 6</h2>
+      <h3>Difusión de TIC a Individuos y Hogares</h3>
+      <div class="section-label">Definición</div>
+      <p>Políticas orientadas a garantizar que ciudadanos y hogares, especialmente de menores ingresos, tengan acceso a dispositivos tecnológicos, conectividad e Internet, con los conocimientos necesarios para utilizarlos.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Democratiza el acceso al conocimiento, mejora la calidad de vida, facilita acceso a servicios en línea y promueve la inclusión social y digital de poblaciones vulnerables.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>Subsidios de conectividad para estratos 1 y 2 (Art. 69 L1341). En 2008 el 83.8% de hogares tenía móvil y el 12.8% acceso a Internet, según DANE.</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="card" style="--card-accent:#F97316;--icon-bg:rgba(249,115,22,0.12)">
+      <span class="card-num">07</span>
+      <div class="card-icon">🎓</div>
+      <h2>Prioridad 7</h2>
+      <h3>Capacitación Basada en TIC para la Industria y el Trabajo</h3>
+      <div class="section-label">Definición</div>
+      <p>Desarrollo de programas de formación y actualización laboral que utilizan plataformas digitales (e-learning, simuladores, realidad virtual) para capacitar trabajadores en competencias digitales requeridas por la industria moderna.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Mejora la empleabilidad y adaptabilidad laboral ante cambios tecnológicos, reduce el desempleo estructural, permite reconversión laboral y aumenta la productividad empresarial.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>El SENA ofrece amplia oferta de formación virtual en competencias digitales. La Ley 1341 promueve la formación de talento humano en TIC como uno de sus pilares (Art. 3°).</p>
+    </div>
+
+    <!-- 8 -->
+    <div class="card" style="--card-accent:#06B6D4;--icon-bg:rgba(6,182,212,0.12)">
+      <span class="card-num">08</span>
+      <div class="card-icon">🎨</div>
+      <h2>Prioridad 8</h2>
+      <h3>Desarrollo General de Contenidos Digitales</h3>
+      <div class="section-label">Definición</div>
+      <p>Creación, producción y distribución de contenidos digitales (educativos, culturales, informativos, de entretenimiento) adaptados a necesidades y contextos locales, aprovechando las plataformas TIC disponibles.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Enriquece la oferta de servicios digitales en idioma local, estimula la industria creativa nacional, genera incentivos para adoptar TIC y preserva y difunde el patrimonio cultural colombiano.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>Apps.co impulsa el desarrollo de contenidos y aplicaciones digitales. El Art. 35 L1341 establece como prioridad del FonTIC facilitar el surgimiento de una industria de contenidos y aplicaciones.</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="card" style="--card-accent:#A78BFA;--icon-bg:rgba(167,139,250,0.12)">
+      <span class="card-num">09</span>
+      <div class="card-icon">📊</div>
+      <h2>Prioridad 9</h2>
+      <h3>Incentivos a la Difusión de Contenido Informativo del Sector Público</h3>
+      <div class="section-label">Definición</div>
+      <p>Políticas que promueven que el Estado ponga a disposición de los ciudadanos, a través de plataformas digitales, la información pública (estadísticas, normas, trámites, datos abiertos), facilitando su acceso y reutilización.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Aumenta la transparencia gubernamental, facilita el control ciudadano, promueve el desarrollo de apps basadas en datos abiertos, reduce la corrupción y fortalece la democracia participativa.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>El portal datos.gov.co centraliza información pública reutilizable. La Ley 1712 de 2014 de Transparencia y la Política de Gobierno Digital complementan el marco de datos abiertos.</p>
+    </div>
+
+    <!-- 10 -->
+    <div class="card" style="--card-accent:#34D399;--icon-bg:rgba(52,211,153,0.12)">
+      <span class="card-num">10</span>
+      <div class="card-icon">🚀</div>
+      <h2>Prioridad 10</h2>
+      <h3>Soporte de las TIC a los Procesos de Crecimiento e Innovación</h3>
+      <div class="section-label">Definición</div>
+      <p>Rol transversal de las TIC como plataforma habilitadora del desarrollo económico y social, apoyando la innovación en sectores como salud, educación, agro, transporte y energía mediante la digitalización de procesos y nuevos modelos de negocio.</p>
+      <div class="divider"></div>
+      <div class="section-label">Beneficios</div>
+      <p>Genera efectos derrame positivos en toda la economía, aumenta la eficiencia multisectorial, crea nuevas oportunidades de negocio y empleo, y posiciona al país en la ruta hacia una economía del conocimiento.</p>
+      <div class="divider"></div>
+      <div class="colombia-tag">🇨🇴 Colombia</div>
+      <p>El Plan TIC 2018-2022 y el Plan Nacional de Desarrollo integran las TIC como eje transversal. El Art. 3° L1341 reconoce su carácter transversal como pilar de competitividad e inclusión social.</p>
+    </div>
+
+  </div><!-- /grid -->
+
+  <footer>
+    <p><strong>Fuentes:</strong> Oviedo Arango & Guerra de la Espriella (2011). <em>De las telecomunicaciones a las TIC: Ley de TIC de Colombia (L1341/09).</em> CEPAL — Oficina Bogotá, Naciones Unidas.</p>
+    <p style="margin-top:8px">Congreso de Colombia. Ley 1341 de 2009 · Ley 1978 de 2019 · Plan Nacional de TIC 2018-2022</p>
+    <p style="margin-top:8px;font-size:0.68rem;opacity:0.5">Actividad de Aprendizaje 1 — Semanas 5 y 6 — Política Pública TIC</p>
+  </footer>
+
+</div>
+</body>
+</html>
